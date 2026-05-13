@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* --ray-dist is set per-ray via inline style so one keyframe serves all */
+@keyframes sun-ray-sway {
+  from {
+    transform: rotate(-35deg) translateX(0);
+  }
+  to {
+    transform: rotate(-35deg) translateX(var(--ray-dist, 16px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun-ray {
+    animation: none !important;
+  }
+}
